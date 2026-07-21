@@ -1,0 +1,465 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E Interiors – Premium Interior Design</title>
+    <style>
+        :root {
+            /* Light Theme (default) */
+            --bg-primary: #F8F5F2;
+            --bg-secondary: #FFFFFF;
+            --text-primary: #2F2F2F;
+            --text-secondary: #555555;
+            --gold: #C8A97E;
+            --gold-dark: #8B6B4A;
+            --accent: #8B6B4A;
+            --border: rgba(0,0,0,0.08);
+            --glass-bg: rgba(255,255,255,0.7);
+            --glass-border: rgba(255,255,255,0.15);
+            --card-bg: #FFFFFF;
+            --shadow: 0 20px 40px rgba(0,0,0,0.06);
+            --nav-bg: rgba(248, 245, 242, 0.8);
+            --footer-bg: #F8F5F2;
+            --transition: 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        body.dark-theme {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2c2c2c;
+            --text-primary: #f0f0f0;
+            --text-secondary: #b0b0b0;
+            --gold: #C8A97E;
+            --gold-dark: #a07d5b;
+            --border: rgba(255,255,255,0.1);
+            --glass-bg: rgba(44,44,44,0.7);
+            --glass-border: rgba(255,255,255,0.1);
+            --card-bg: #2c2c2c;
+            --shadow: 0 20px 40px rgba(0,0,0,0.3);
+            --nav-bg: rgba(26, 26, 26, 0.8);
+            --footer-bg: #1a1a1a;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: background 0.5s, color 0.5s;
+            overflow-x: hidden;
+        }
+        h1, h2, h3 { font-weight: 600; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: var(--nav-bg); backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border); transition: var(--transition);
+        }
+        .nav-inner {
+            display: flex; align-items: center; justify-content: space-between;
+            height: 80px; max-width: 1200px; margin: 0 auto; padding: 0 24px;
+        }
+        .logo {
+            font-size: 1.8rem; font-weight: 700; letter-spacing: -0.5px;
+            color: var(--text-primary); text-decoration: none;
+        }
+        .logo span { color: var(--gold); }
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a {
+            text-decoration: none; color: var(--text-secondary); font-weight: 500;
+            font-size: 0.9rem; transition: color 0.3s; text-transform: uppercase; letter-spacing: 1px;
+        }
+        .nav-links a:hover { color: var(--gold); }
+        .nav-actions { display: flex; align-items: center; gap: 16px; }
+        .theme-toggle {
+            background: none; border: 1px solid var(--border); border-radius: 50%;
+            width: 40px; height: 40px; cursor: pointer; display: flex; align-items: center;
+            justify-content: center; font-size: 1.2rem; color: var(--text-primary);
+            transition: var(--transition); background: var(--glass-bg);
+        }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+        .hamburger span { width: 26px; height: 2px; background: var(--text-primary); border-radius: 2px; transition: 0.3s; }
+        .mobile-menu {
+            position: fixed; top: 0; right: -100%; width: 280px; height: 100vh;
+            background: var(--bg-secondary); backdrop-filter: blur(30px); z-index: 999;
+            padding: 100px 30px; transition: 0.4s ease; border-left: 1px solid var(--border);
+            display: flex; flex-direction: column; gap: 20px;
+        }
+        .mobile-menu.active { right: 0; }
+        .mobile-menu a { color: var(--text-primary); text-decoration: none; font-size: 1.2rem; font-weight: 600; }
+        .mobile-overlay { position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.5); z-index:998; opacity:0; pointer-events:none; transition:0.4s; }
+        .mobile-overlay.active { opacity:1; pointer-events:all; }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            padding: 100px 24px 60px; position: relative; overflow: hidden;
+        }
+        .hero-content { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; max-width: 1200px; margin: 0 auto; width: 100%; }
+        .hero-text h1 {
+            font-size: clamp(3rem, 6vw, 5rem); line-height: 1.1; font-weight: 700;
+            color: var(--text-primary);
+        }
+        .hero-text h1 .gold { color: var(--gold); }
+        .hero-text p { font-size: 1.1rem; color: var(--text-secondary); margin: 24px 0 32px; max-width: 450px; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px; padding: 14px 32px;
+            border-radius: 50px; font-weight: 600; font-size: 0.9rem; text-transform: uppercase;
+            letter-spacing: 1px; cursor: pointer; text-decoration: none; transition: var(--transition);
+        }
+        .btn-gold { background: var(--gold); color: #fff; border: none; }
+        .btn-gold:hover { background: var(--gold-dark); transform: translateY(-3px); box-shadow: 0 10px 25px rgba(200,169,126,0.3); }
+        .btn-outline { background: transparent; border: 2px solid var(--text-primary); color: var(--text-primary); }
+        .btn-outline:hover { background: var(--text-primary); color: var(--bg-primary); }
+        .hero-image img { width: 100%; border-radius: 20px; box-shadow: var(--shadow); }
+
+        /* SECTION */
+        .section { padding: 100px 24px; }
+        .section-tag { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 4px; color: var(--gold); margin-bottom: 12px; font-weight: 600; }
+        .section-title { font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 700; margin-bottom: 20px; color: var(--text-primary); }
+        .section-desc { color: var(--text-secondary); max-width: 600px; margin-bottom: 50px; }
+
+        /* FEATURED */
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .design-card {
+            background: var(--card-bg); border-radius: 16px; overflow: hidden;
+            box-shadow: var(--shadow); transition: var(--transition);
+        }
+        .design-card:hover { transform: translateY(-10px); box-shadow: 0 30px 50px rgba(0,0,0,0.1); }
+        .design-card img { width: 100%; height: 280px; object-fit: cover; }
+        .card-body { padding: 24px; }
+        .card-body h3 { font-size: 1.3rem; margin-bottom: 8px; }
+        .card-body p { color: var(--text-secondary); font-size: 0.95rem; }
+
+        /* SERVICES */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .service-box {
+            background: var(--card-bg); padding: 40px 24px; border-radius: 16px;
+            text-align: center; box-shadow: var(--shadow); transition: var(--transition);
+        }
+        .service-box:hover { transform: translateY(-8px); }
+        .service-icon { font-size: 2.5rem; margin-bottom: 20px; color: var(--gold); }
+        .service-box h3 { margin-bottom: 10px; }
+
+        /* GALLERY */
+        .gallery-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+        }
+        .gallery-item { position: relative; overflow: hidden; border-radius: 12px; aspect-ratio: 1/1; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-overlay {
+            position: absolute; bottom: 0; left: 0; width: 100%; padding: 20px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7)); color: #fff;
+            opacity: 0; transition: 0.3s;
+        }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+        /* TEAM */
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; }
+        .team-card { text-align: center; background: var(--card-bg); border-radius: 16px; padding: 40px 20px; box-shadow: var(--shadow); }
+        .team-card img { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; margin-bottom: 16px; border: 3px solid var(--gold); }
+        .team-card h4 { margin-top: 10px; }
+
+        /* TESTIMONIALS */
+        .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .testimonial-card {
+            background: var(--card-bg); padding: 30px; border-radius: 16px;
+            box-shadow: var(--shadow); border-left: 4px solid var(--gold);
+        }
+        .quote { font-style: italic; color: var(--text-secondary); margin-bottom: 20px; }
+        .client { display: flex; align-items: center; gap: 12px; }
+        .client img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+
+        /* CONTACT */
+        .contact-form {
+            max-width: 600px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px;
+        }
+        .contact-form input, .contact-form textarea {
+            padding: 16px 20px; border-radius: 10px; border: 1px solid var(--border);
+            background: var(--card-bg); color: var(--text-primary); font-size: 1rem;
+            outline: none; transition: var(--transition);
+        }
+        .contact-form input:focus, .contact-form textarea:focus { border-color: var(--gold); }
+
+        /* FOOTER */
+        .footer {
+            background: var(--footer-bg); border-top: 1px solid var(--border);
+            padding: 60px 24px 30px;
+        }
+        .footer-grid {
+            display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; max-width: 1200px; margin: 0 auto;
+        }
+        .footer-col h4 { margin-bottom: 16px; color: var(--gold); }
+        .footer-col a { display: block; color: var(--text-secondary); text-decoration: none; padding: 4px 0; font-size: 0.9rem; }
+        .footer-bottom { text-align: center; color: var(--text-secondary); margin-top: 40px; font-size: 0.85rem; }
+
+        /* SCROLL REVEAL */
+        .reveal {
+            opacity: 0; transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .hero-content { grid-template-columns: 1fr; text-align: center; }
+            .hero-text p { max-width: 100%; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 480px) {
+            .gallery-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="#" class="logo">E<span>Interiors</span></a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <!-- <li><a href="#designs">Designs</a></li> -->
+                <li><a href="#services">Services</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+               <!--  <li><a href="#team">Team</a></li> -->
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌓</button>
+                <div class="hamburger" id="hamburger">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#home">Home</a>  <!--<a href="#designs">Designs</a>  -->
+<a href="#services">Services</a><a href="#gallery">Gallery</a>  <!--<a href="#team">Team</a>  -->
+<a href="#contact">Contact</a>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-text reveal">
+                <h1>Crafting <span class="gold">Timeless</span> Interiors</h1>
+                <p>We design luxurious, functional spaces that reflect your unique style and personality.</p>
+                <div style="display:flex; gap:16px; flex-wrap:wrap;">
+                    <a href="#gallery" class="btn btn-gold">Explore Designs</a>
+                    <a href="tel:+919211909830" class="btn btn-outline">Get In Touch</a>
+                </div>
+            </div>
+            <div class="hero-image reveal">
+                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=600&h=400&fit=crop&auto=format&q=80" alt="Luxury interior">
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED DESIGNS -->
+  <!--   <section class="section" id="designs">
+        <div class="container">
+            <div class="section-tag reveal">Our Work</div>
+            <h2 class="section-title reveal">Featured <span style="color:var(--gold);">Interiors</span></h2>
+            <p class="section-desc reveal">Discover our latest projects blending comfort with sophistication.</p>
+            <div class="grid-3">
+                <div class="design-card reveal">
+                    <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=400&h=280&fit=crop&auto=format&q=80" alt="Living room">
+                    <div class="card-body"><h3>Modern Living</h3><p>Open concept with natural light</p></div>
+                </div>
+                <div class="design-card reveal">
+                    <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=400&h=280&fit=crop&auto=format&q=80" alt="Bedroom">
+                    <div class="card-body"><h3>Serene Bedroom</h3><p>Minimalist luxury retreat</p></div>
+                </div>
+                <div class="design-card reveal">
+                    <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=400&h=280&fit=crop&auto=format&q=80" alt="Kitchen">
+                    <div class="card-body"><h3>Chef's Kitchen</h3><p>Marble & gold accents</p></div>
+                </div>
+            </div>
+        </div>
+    </section>    -->
+
+    <!-- SERVICES -->
+    <section class="section" id="services" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-tag reveal">What We Do</div>
+            <h2 class="section-title reveal">Our <span style="color:var(--gold);">Services</span></h2>
+            <div class="services-grid">
+                <div class="service-box reveal">
+                    <div class="service-icon">📐</div>
+                    <h3>Space Planning</h3>
+                    <p>Optimized layouts for flow and functionality.</p>
+                </div>
+                <div class="service-box reveal">
+                    <div class="service-icon">🎨</div>
+                    <h3>Interior Styling</h3>
+                    <p>Curated furniture & decor that tells your story.</p>
+                </div>
+                <div class="service-box reveal">
+                    <div class="service-icon">💡</div>
+                    <h3>Lighting Design</h3>
+                    <p>Ambiance and task lighting solutions.</p>
+                </div>
+                <div class="service-box reveal">
+                    <div class="service-icon">🏗️</div>
+                    <h3>Renovation</h3>
+                    <p>Full-scale remodels with a luxury touch.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="section" id="gallery">
+        <div class="container">
+            <div class="section-tag reveal">Lookbook</div>
+            <h2 class="section-title reveal">Design <span style="color:var(--gold);">Gallery</span></h2>
+            <div class="gallery-grid">
+                <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1667510436110-79d3dabc2008?q=80&w=725&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Gallery 1"><div class="gallery-overlay">Elegant Living</div></div>
+                <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1667375186016-db03fabfc259?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Gallery 2"><div class="gallery-overlay">Cozy Nook</div></div>
+                <div class="gallery-item reveal"><img src="https://plus.unsplash.com/premium_photo-1661956080119-71234af803b3?q=80&w=812&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Gallery 3"><div class="gallery-overlay">Dining Luxury</div></div>
+                <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1731922422051-e2a6e90ca718?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Gallery 4"><div class="gallery-overlay">Home Office</div></div>
+                <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Gallery 5"><div class="gallery-overlay">Bathroom Spa</div></div>
+                <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1746549835375-c86dcb92c8da?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Gallery 6"><div class="gallery-overlay">Entryway</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEAM -->
+ <!--    <section class="section" id="team" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-tag reveal">Our Experts</div>
+            <h2 class="section-title reveal">Meet the <span style="color:var(--gold);">Designers</span></h2>
+            <div class="team-grid">
+                <div class="team-card reveal">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face&auto=format&q=80" alt="Designer 1">
+                    <h4>Elena Rossi</h4>
+                    <p>Lead Designer</p>
+                </div>
+                <div class="team-card reveal">
+                    <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=100&h=100&fit=crop&crop=face&auto=format&q=80" alt="Designer 2">
+                    <h4>Daniel Chen</h4>
+                    <p>Creative Director</p>
+                </div>
+                <div class="team-card reveal">
+                    <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=100&h=100&fit=crop&crop=face&auto=format&q=80" alt="Designer 3">
+                    <h4>Marcus Kim</h4>
+                    <p>Project Manager</p>
+                </div>
+                <div class="team-card reveal">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face&auto=format&q=80" alt="Designer 4">
+                    <h4>Sophie Laurent</h4>
+                    <p>Stylist</p>
+                </div>
+            </div>
+        </div>
+    </section>  -->
+
+    <!-- TESTIMONIALS -->
+    <section class="section">
+        <div class="container">
+            <div class="section-tag reveal">Testimonials</div>
+            <h2 class="section-title reveal">What <span style="color:var(--gold);">Clients</span> Say</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card reveal">
+                    <p class="quote">"E Interiors transformed our home into a dream. Every detail was perfect."</p>
+                    <div class="client"><!--<img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=44&h=44&fit=crop&crop=face&auto=format&q=80">--> <div><strong>Atul Singh</strong><br>NRI</div></div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <p class="quote">"Professional, creative, and attentive. They truly listen to your vision."</p>
+                    <div class="client"> <!-- <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face&auto=format&q=80"> --> <div><strong>Umesh Arya</strong><br>Entrepreneur</div></div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <p class="quote">"From concept to completion, the team exceeded expectations. Highly recommended."</p>
+                    <div class="client"> <!--<img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=44&h=44&fit=crop&crop=face&auto=format&q=80"> --> <div><strong>Vivek Jaiswal</strong><br>Businessman</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-tag reveal">Get In Touch</div>
+            <h2 class="section-title reveal">Start Your <span style="color:var(--gold);">Project</span></h2>
+            <form class="contact-form reveal" id="contactForm">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Email Address" required>
+                <textarea rows="5" placeholder="Tell us about your project..." required></textarea>
+                <button type="submit" class="btn btn-gold" style="align-self: flex-start;">Send Inquiry</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col"><h4>E<span style="color:var(--gold);">Interiors</span></h4><p style="color:var(--text-secondary);">Premium interior for those who appreciate the finer details.</p></div>
+            <div class="footer-col"><h4>Links</h4><a href="#">Home</a> <!-- <a href="#">Designs</a><a href="#"> --> Services</a><a href="#">Gallery</a></div>
+        <!--    <div class="footer-col"><h4>Services</h4><a href="#">Residential</a><a href="#">Commercial</a><a href="#">Consultation</a></div> -->
+           <div class="footer-col"><h4>Contact</h4><a href="tel:+919211909830">+919211909830</a>  <!-- <a href="#">Pinterest</a><a href="#">LinkedIn</a></div> -->
+        </div>
+        <div class="footer-bottom">© 2026 E Interiors. All rights reserved.</div>
+    </footer>
+
+    <script>
+        (function() {
+            // THEME TOGGLE
+            const themeToggle = document.getElementById('themeToggle');
+            const body = document.body;
+            // check saved preference
+            if(localStorage.getItem('luxe-theme') === 'dark') body.classList.add('dark-theme');
+            themeToggle.addEventListener('click', () => {
+                body.classList.toggle('dark-theme');
+                localStorage.setItem('luxe-theme', body.classList.contains('dark-theme') ? 'dark' : 'light');
+            });
+
+            // SCROLL REVEAL
+            const revealEls = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15, rootMargin: "0px 0px -30px 0px" });
+            revealEls.forEach(el => revealObserver.observe(el));
+
+            // MOBILE MENU
+            const hamburger = document.getElementById('hamburger');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const overlay = document.getElementById('mobileOverlay');
+            function toggleMenu() {
+                hamburger.classList.toggle('active');
+                mobileMenu.classList.toggle('active');
+                overlay.classList.toggle('active');
+                document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+            }
+            hamburger.addEventListener('click', toggleMenu);
+            overlay.addEventListener('click', toggleMenu);
+            document.querySelectorAll('.mobile-menu a').forEach(link => {
+                link.addEventListener('click', () => { if(mobileMenu.classList.contains('active')) toggleMenu(); });
+            });
+
+            // CONTACT FORM
+            document.getElementById('contactForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Thank you for your inquiry! We will get back to you soon.');
+                this.reset();
+            });
+
+            // NAVBAR SCROLL EFFECT
+            window.addEventListener('scroll', () => {
+                document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+            });
+        })();
+    </script>
+</body>
+</html>
